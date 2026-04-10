@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if worker %}Modify Worker{% else %}Allocate Worker{% endif %} | Garage Management System
+{% endblock %}
+
+{% block content %}
+<div class="glass-panel" style="max-width: 500px; margin: 0 auto; border: 2px dashed var(--primary-color);">
+    <div class="glass-panel-header">
+        <h2>{% if worker %}<i class="fas fa-user-edit"></i> Modify Access{% else %}<i class="fas fa-user-plus"></i> Generate Login Setup{% endif %}</h2>
+        <a href="{{ url_for('worker_list') }}" class="btn btn-light"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+
+    <form class="styled-form" action="" method="POST">
+        <div class="form-group">
+            <label for="username">Worker Username (Used for Login) *</label>
+            <input type="text" id="username" name="username" class="form-control" required 
+                   value="{{ worker.username if worker else '' }}">
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Application Password *</label>
+            <input type="text" id="password" name="password" class="form-control" required
+                   value="{{ worker.password if worker else '' }}">
+            <small style="color: var(--text-light);">Stored visibly so Admins can re-issue forgotten passwords.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="role">Clearance / Role *</label>
+            <select id="role" name="role" class="form-control" required>
+                <option value="worker" {% if worker and worker.role == 'worker' %}selected{% endif %}>Standard Worker (Read & Write Only)</option>
+                <option value="admin" {% if worker and worker.role == 'admin' %}selected{% endif %}>Administrator (Manage Workers & Delete Database Item)</option>
+            </select>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">
+            <i class="fas fa-check-circle"></i> {% if worker %}Update Clearance{% else %}Authorize Access{% endif %}
+        </button>
+    </form>
+</div>
+{% endblock %}

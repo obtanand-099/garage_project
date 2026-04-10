@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Worker Roles & Management{% endblock %}
+
+{% block content %}
+<div class="glass-panel" style="border: 2px solid var(--primary-color);">
+    <div class="glass-panel-header">
+        <div>
+            <h2><i class="fas fa-users-cog"></i> Worker Security Portal</h2>
+            <p style="color: var(--text-light); font-size: 0.9rem;">View Plain-Text Passwords designed for Garage Administration.</p>
+        </div>
+        <a href="{{ url_for('worker_add') }}" class="btn btn-primary"><i class="fas fa-plus"></i> Issue New Worker Pass</a>
+    </div>
+
+    {% if workers %}
+        <div class="table-responsive">
+            <table class="styled-table">
+                <thead style="background-color: var(--primary-color); color: white;">
+                    <tr>
+                        <th style="color: white;">ID</th>
+                        <th style="color: white;">System Username</th>
+                        <th style="color: white;">Security Phrase</th>
+                        <th style="color: white;">Role Level</th>
+                        <th style="color: white;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for w in workers %}
+                    <tr>
+                        <td><strong>#{{ loop.index }}</strong></td>
+                        <td style="font-size: 1.1rem; font-weight: bold;">{{ w.username }}</td>
+                        <td style="font-family: monospace; background: rgba(0,0,0,0.05); padding: 5px; border-radius: 4px;">{{ w.password }}</td>
+                        <td>
+                            {% if w.role == 'admin' %}
+                                <span class="badge badge-success" style="background: var(--primary-color); color: white;"><i class="fas fa-crown"></i> Administrator</span>
+                            {% else %}
+                                <span class="badge badge-warning"><i class="fas fa-wrench"></i> Standard Worker</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('worker_edit', id=w.id) }}" class="btn btn-sm btn-light" title="Edit"><i class="fas fa-edit"></i></a>
+                            <form action="{{ url_for('worker_delete', id=w.id) }}" method="POST" class="delete-form">
+                                <button type="submit" class="btn btn-sm btn-danger" title="Revoke Access"><i class="fas fa-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-shield-alt"></i>
+            <h3>No Workers Provisioned</h3>
+            <p>Allocate a worker profile to grant application access.</p>
+            <br>
+            <a href="{{ url_for('worker_add') }}" class="btn btn-primary">Allocate Account</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

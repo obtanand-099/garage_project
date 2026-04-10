@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}Resale Cars | Garage Management System{% endblock %}
+
+{% block content %}
+<div class="glass-panel">
+    <div class="glass-panel-header">
+        <h2>Used Cars for Resale</h2>
+        <a href="{{ url_for('resalecar_add') }}" class="btn btn-primary"><i class="fas fa-plus"></i> Add Resale Car</a>
+    </div>
+
+    <!-- Search Form -->
+    <form action="{{ url_for('resalecar_list') }}" method="GET" class="search-form" style="margin-bottom: 1.5rem;">
+        <input type="text" name="search" class="search-input" placeholder="Search car name or reg no..." value="{{ search }}">
+        <button type="submit" class="btn btn-primary">Search</button>
+        {% if search %}
+            <a href="{{ url_for('resalecar_list') }}" class="btn btn-light">Clear</a>
+        {% endif %}
+    </form>
+
+    {% if resalecars %}
+        <div class="table-responsive">
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Car Name</th>
+                        <th>Reg. No</th>
+                        <th>Purchased</th>
+                        <th>Repairs</th>
+                        <th>Selling Price</th>
+                        <th>Est. Profit</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in resalecars %}
+                    <tr>
+                        <td><strong>{{ r.car_name }}</strong></td>
+                        <td>{{ r.registration_number }}</td>
+                        <td>${{ r.purchase_price }}</td>
+                        <td>${{ r.repair_cost }}</td>
+                        <td><strong>${{ r.selling_price }}</strong></td>
+                        <td style="color: var(--success); font-weight: bold;">${{ r.profit }}</td>
+                        <td>
+                            {% if r.status == 'Sold' %}
+                                <span class="badge badge-success">Sold</span>
+                            {% else %}
+                                <span class="badge badge-warning">Available</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('resalecar_edit', id=r.id) }}" class="btn btn-sm btn-light" title="Edit"><i class="fas fa-edit"></i></a>
+                            {% if session.get('role') == 'admin' %}
+                            <form action="{{ url_for('resalecar_delete', id=r.id) }}" method="POST" class="delete-form">
+                                <button type="submit" class="btn btn-sm btn-danger" title="Delete"><i class="fas fa-trash"></i></button>
+                            </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-car-side"></i>
+            <h3>No Resale Cars Found</h3>
+            <p>Add a second-hand car to the system to track its resale value.</p>
+            <br>
+            <a href="{{ url_for('resalecar_add') }}" class="btn btn-primary">Add Resale Car</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

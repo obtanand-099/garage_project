@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if invoice %}Edit Invoice{% else %}Create Invoice{% endif %} | Garage Management System
+{% endblock %}
+
+{% block content %}
+<div class="glass-panel" style="max-width: 800px; margin: 0 auto;">
+    <div class="glass-panel-header">
+        <h2>{% if invoice %}Edit Invoice{% else %}Create New Invoice{% endif %}</h2>
+        <a href="{{ url_for('invoice_list') }}" class="btn btn-light"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+
+    <form class="styled-form" action="" method="POST" style="max-width: 100%;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            
+            <div class="form-group">
+                <label for="customer_id">Select Customer *</label>
+                <select id="customer_id" name="customer_id" class="form-control" required>
+                    <option value="">-- Choose Customer --</option>
+                    {% for c in customers %}
+                        <option value="{{ c.id }}" {% if invoice and invoice.customer_id == c.id %}selected{% endif %}>
+                            {{ c.name }} (ID: {{ c.id }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="vehicle_id">Select Vehicle *</label>
+                <select id="vehicle_id" name="vehicle_id" class="form-control" required>
+                    <option value="">-- Choose Vehicle --</option>
+                    {% for v in vehicles %}
+                        <option value="{{ v.id }}" {% if invoice and invoice.vehicle_id == v.id %}selected{% endif %}>
+                            {{ v.vehicle_number }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="service_date">Service Date *</label>
+                <input type="date" id="service_date" name="service_date" class="form-control" required 
+                       value="{{ invoice.service_date if invoice else '' }}">
+            </div>
+            
+            <div class="form-group">
+                <label for="service_type">Service Type (e.g. General, Engine, Wash) *</label>
+                <input type="text" id="service_type" name="service_type" class="form-control" required 
+                       value="{{ invoice.service_type if invoice else '' }}">
+            </div>
+
+            <div class="form-group">
+                <label for="labour_charge">Labour Charge ($)</label>
+                <input type="number" id="labour_charge" name="labour_charge" class="form-control" step="0.01" min="0" required
+                       value="{{ invoice.labour_charge if invoice else '0.00' }}">
+            </div>
+
+            <div class="form-group">
+                <label for="parts_charge">Parts Charge ($)</label>
+                <input type="number" id="parts_charge" name="parts_charge" class="form-control" step="0.01" min="0" required
+                       value="{{ invoice.parts_charge if invoice else '0.00' }}">
+            </div>
+
+            <div class="form-group">
+                <label for="payment_status">Payment Status *</label>
+                <select id="payment_status" name="payment_status" class="form-control" required>
+                    <option value="Pending" {% if invoice and invoice.payment_status == 'Pending' %}selected{% endif %}>Pending</option>
+                    <option value="Paid" {% if invoice and invoice.payment_status == 'Paid' %}selected{% endif %}>Paid</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><strong>Total Amount ($)</strong> (Auto Calculated)</label>
+                <input type="text" id="total_amount_display" class="form-control" readonly 
+                       value="{{ invoice.total_amount if invoice else '0.00' }}" style="background-color: #f1f5f9; font-weight: bold; color: var(--primary-color);">
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem;">
+            <i class="fas fa-file-invoice"></i> {% if invoice %}Update Invoice{% else %}Generate Invoice{% endif %}
+        </button>
+    </form>
+</div>
+{% endblock %}

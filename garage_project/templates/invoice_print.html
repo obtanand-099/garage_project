@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice #{{ invoice.id }} - Garage Management System</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        body {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        .invoice-container {
+            max-width: 800px;
+            margin: auto;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #1e3a8a;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #1e3a8a;
+            margin: 0;
+            font-size: 28px;
+        }
+        .header-details {
+            text-align: right;
+        }
+        .grid {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        .col {
+            width: 45%;
+        }
+        .col h3 {
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+            color: #1e3a8a;
+            font-size: 16px;
+            text-transform: uppercase;
+        }
+        .info-p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        table th {
+            background-color: #f1f5f9;
+            color: #1e3a8a;
+            text-align: left;
+            padding: 12px;
+            border-bottom: 2px solid #cbd5e1;
+        }
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .totals {
+            text-align: right;
+            margin-top: 20px;
+        }
+        .totals p {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+        .grand-total {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-top: 10px;
+            border-top: 2px solid #1e3a8a;
+            display: inline-block;
+            padding-top: 5px;
+        }
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        .badge {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        .paid { background-color: #dcfce7; color: #15803d; }
+        .pending { background-color: #fef9c3; color: #a16207; }
+
+        /* Print button for browser view */
+        .no-print {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+        @media print {
+            .no-print { display: none; }
+            body { margin: 0; padding: 0; }
+        }
+        .btn {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="invoice-container">
+    <div class="no-print">
+        <button onclick="window.print()" class="btn">Print this Page</button>
+        <a href="{{ url_for('invoice_list') }}" class="btn" style="background-color: #64748b;">Back to List</a>
+    </div>
+
+    <div class="header">
+        <div>
+            <h1>GARAGE INVOICE</h1>
+            <p style="margin: 0; font-weight: bold;">#INV-{{ "%04d" | format(invoice.id) }}</p>
+        </div>
+        <div class="header-details">
+            <h2 style="margin: 0; color: #1e3a8a;">Auto Hub Garage</h2>
+            <p style="margin: 0; font-size: 14px;">09,vandematram,chandlodia ,Ahmedabad</p>
+            <p style="margin: 0; font-size: 14px;">Phone: +91 9898525320</p>
+            <p style="margin: 0; font-size: 14px;">Date: {{ invoice.service_date }}</p>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="col">
+            <h3>Bill To:</h3>
+            <p class="info-p"><strong>{{ invoice.customer_name }}</strong></p>
+            <p class="info-p">{{ invoice.customer_address }}</p>
+            <p class="info-p">Phone: {{ invoice.customer_phone }}</p>
+        </div>
+        <div class="col">
+            <h3>Vehicle Details:</h3>
+            <p class="info-p"><strong>{{ invoice.vehicle_number }}</strong></p>
+            <p class="info-p">{{ invoice.brand }} {{ invoice.model }}</p>
+            <p class="info-p">Service: {{ invoice.service_type }}</p>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th style="text-align: right;">Amount ($)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Labour Charges ({{ invoice.service_type }})</td>
+                <td style="text-align: right;">{{ "{:,.2f}".format(invoice.labour_charge) }}</td>
+            </tr>
+            <tr>
+                <td>Parts & Materials</td>
+                <td style="text-align: right;">{{ "{:,.2f}".format(invoice.parts_charge) }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="totals">
+        <p>Subtotal: ${{ "{:,.2f}".format(subtotal) }}</p>
+        <p>GST (18%): ${{ "{:,.2f}".format(gst) }}</p>
+        <div class="grand-total">
+            Grand Total: ${{ "{:,.2f}".format(grand_total) }}
+        </div>
+        <div style="margin-top: 15px;">
+            Status: 
+            {% if invoice.payment_status == 'Paid' %}
+                <span class="badge paid">PAID</span>
+            {% else %}
+                <span class="badge pending">PENDING</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Thank you for choosing Auto Hub Garage! Drive safely.</p>
+        <p>This is a computer-generated invoice and doesn't require a signature.</p>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if vehicle %}Edit Vehicle{% else %}Add Vehicle{% endif %} | Garage Management System
+{% endblock %}
+
+{% block content %}
+<div class="glass-panel" style="max-width: 600px; margin: 0 auto;">
+    <div class="glass-panel-header">
+        <h2>{% if vehicle %}Edit Vehicle{% else %}Register New Vehicle{% endif %}</h2>
+        <a href="{{ url_for('vehicle_list') }}" class="btn btn-light"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+
+    <form class="styled-form" action="" method="POST">
+        <div class="form-group">
+            <label for="customer_id">Select Customer *</label>
+            <select id="customer_id" name="customer_id" class="form-control" required>
+                <option value="">-- Choose Customer --</option>
+                {% for c in customers %}
+                    <option value="{{ c.id }}" {% if vehicle and vehicle.customer_id == c.id %}selected{% endif %}>
+                        {{ c.name }} (ID: {{ c.id }})
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="vehicle_number">Vehicle Registration Number *</label>
+            <input type="text" id="vehicle_number" name="vehicle_number" class="form-control" required 
+                   value="{{ vehicle.vehicle_number if vehicle else '' }}" placeholder="e.g. MH-12-AB-3456">
+        </div>
+        
+        <div class="form-group" style="display: flex; gap: 1rem;">
+            <div style="flex: 1;">
+                <label for="brand">Brand *</label>
+                <input type="text" id="brand" name="brand" class="form-control" required 
+                       value="{{ vehicle.brand if vehicle else '' }}">
+            </div>
+            <div style="flex: 1;">
+                <label for="model">Model *</label>
+                <input type="text" id="model" name="model" class="form-control" required 
+                       value="{{ vehicle.model if vehicle else '' }}">
+            </div>
+        </div>
+
+        <div class="form-group" style="display: flex; gap: 1rem;">
+            <div style="flex: 1;">
+                <label for="fuel_type">Fuel Type *</label>
+                <select id="fuel_type" name="fuel_type" class="form-control" required>
+                    <option value="Petrol" {% if vehicle and vehicle.fuel_type == 'Petrol' %}selected{% endif %}>Petrol</option>
+                    <option value="Diesel" {% if vehicle and vehicle.fuel_type == 'Diesel' %}selected{% endif %}>Diesel</option>
+                    <option value="EV" {% if vehicle and vehicle.fuel_type == 'EV' %}selected{% endif %}>EV</option>
+                    <option value="CNG" {% if vehicle and vehicle.fuel_type == 'CNG' %}selected{% endif %}>CNG</option>
+                </select>
+            </div>
+            <div style="flex: 1;">
+                <label for="year">Manufacture Year</label>
+                <input type="number" id="year" name="year" class="form-control" min="1950" max="2030"
+                       value="{{ vehicle.year if vehicle else '' }}">
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+            <i class="fas fa-save"></i> {% if vehicle %}Update Vehicle{% else %}Register Vehicle{% endif %}
+        </button>
+    </form>
+</div>
+{% endblock %}

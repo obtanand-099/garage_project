@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Customers | Garage Management System{% endblock %}
+
+{% block content %}
+<div class="glass-panel">
+    <div class="glass-panel-header">
+        <h2>Customer Management</h2>
+        <a href="{{ url_for('customer_add') }}" class="btn btn-primary"><i class="fas fa-plus"></i> Add New Customer</a>
+    </div>
+
+    <!-- Search Form -->
+    <form action="{{ url_for('customer_list') }}" method="GET" class="search-form" style="margin-bottom: 1.5rem;">
+        <input type="text" name="search" class="search-input" placeholder="Search by name or phone..." value="{{ search }}">
+        <button type="submit" class="btn btn-primary">Search</button>
+        {% if search %}
+            <a href="{{ url_for('customer_list') }}" class="btn btn-light">Clear</a>
+        {% endif %}
+    </form>
+
+    {% if customers %}
+        <div class="table-responsive">
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in customers %}
+                    <tr>
+                        <td>#{{ c.id }}</td>
+                        <td>{{ c.name }}</td>
+                        <td>{{ c.phone }}</td>
+                        <td>{{ c.address }}</td>
+                        <td>
+                            <a href="{{ url_for('customer_edit', id=c.id) }}" class="btn btn-sm btn-light" title="Edit"><i class="fas fa-edit"></i></a>
+                            {% if session.get('role') == 'admin' %}
+                            <form action="{{ url_for('customer_delete', id=c.id) }}" method="POST" class="delete-form">
+                                <button type="submit" class="btn btn-sm btn-danger" title="Delete"><i class="fas fa-trash"></i></button>
+                            </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-user-slash"></i>
+            <h3>No Customers Found</h3>
+            <p>Start by adding your first customer to the system.</p>
+            <br>
+            <a href="{{ url_for('customer_add') }}" class="btn btn-primary">Add Customer</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

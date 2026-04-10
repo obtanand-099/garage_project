@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirm Delete | Garage Management System{% endblock %}
+
+{% block content %}
+<div class="glass-panel" style="max-width: 500px; margin: 2rem auto; text-align: center;">
+    <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: var(--danger); margin-bottom: 1rem;"></i>
+    <h2>Confirm Deletion</h2>
+    <p>Are you sure you want to permanently delete this record? This action cannot be undone.</p>
+    
+    <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center;">
+        <a href="javascript:history.back()" class="btn btn-light">Cancel</a>
+        <!-- This is a placeholder since we use inline browser confirmation dialogues -->
+        <button class="btn btn-danger">Confirm Delete</button>
+    </div>
+</div>
+{% endblock %}

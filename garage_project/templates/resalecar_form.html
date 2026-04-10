@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if resalecar %}Edit Resale Car{% else %}Add Resale Car{% endif %} | Garage Management System
+{% endblock %}
+
+{% block content %}
+<div class="glass-panel" style="max-width: 800px; margin: 0 auto;">
+    <div class="glass-panel-header">
+        <h2>{% if resalecar %}Edit Resale Car{% else %}Add Used Car for Resale{% endif %}</h2>
+        <a href="{{ url_for('resalecar_list') }}" class="btn btn-light"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+
+    <form class="styled-form" action="" method="POST" style="max-width: 100%;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            
+            <div class="form-group">
+                <label for="car_name">Car Name (Brand & Model) *</label>
+                <input type="text" id="car_name" name="car_name" class="form-control" required 
+                       value="{{ resalecar.car_name if resalecar else '' }}" placeholder="e.g. Honda Civic 2018">
+            </div>
+
+            <div class="form-group">
+                <label for="registration_number">Registration Number *</label>
+                <input type="text" id="registration_number" name="registration_number" class="form-control" required 
+                       value="{{ resalecar.registration_number if resalecar else '' }}">
+            </div>
+
+            <div class="form-group">
+                <label for="purchase_price">Purchase Price ($) *</label>
+                <input type="number" id="purchase_price" name="purchase_price" class="form-control" step="0.01" min="0" required
+                       value="{{ resalecar.purchase_price if resalecar else '0.00' }}">
+            </div>
+
+            <div class="form-group">
+                <label for="repair_cost">Repair / Maintenance Cost ($)</label>
+                <input type="number" id="repair_cost" name="repair_cost" class="form-control" step="0.01" min="0" required
+                       value="{{ resalecar.repair_cost if resalecar else '0.00' }}">
+            </div>
+
+            <div class="form-group">
+                <label for="selling_price">Selling Price ($) *</label>
+                <input type="number" id="selling_price" name="selling_price" class="form-control" step="0.01" min="0" required
+                       value="{{ resalecar.selling_price if resalecar else '0.00' }}">
+            </div>
+
+            <div class="form-group">
+                <label><strong>Est. Profit ($)</strong> (Auto Calculated)</label>
+                <input type="text" id="profit_display" class="form-control" readonly 
+                       value="{{ resalecar.profit if resalecar else '0.00' }}" style="background-color: #f1f5f9; font-weight: bold; color: var(--success);">
+            </div>
+            
+            <div class="form-group" style="grid-column: span 2;">
+                <label for="status">Availability Status *</label>
+                <select id="status" name="status" class="form-control" required style="width: 50%;">
+                    <option value="Available" {% if resalecar and resalecar.status == 'Available' %}selected{% endif %}>Available for Sale</option>
+                    <option value="Sold" {% if resalecar and resalecar.status == 'Sold' %}selected{% endif %}>Sold</option>
+                </select>
+            </div>
+
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem;">
+            <i class="fas fa-tags"></i> {% if resalecar %}Update Resale Car{% else %}Add Resale Car{% endif %}
+        </button>
+    </form>
+</div>
+{% endblock %}

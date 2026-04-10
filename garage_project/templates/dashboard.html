@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Garage Management System{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <h1>Welcome to Garage Management System</h1>
+    <p>Manage your car servicing, generate invoices, maintain customer records, and oversee used car resales all in one modern platform.</p>
+    
+    <div class="quick-actions">
+        <!-- Quick Action Buttons -->
+        <a href="{{ url_for('customer_add') }}" class="btn btn-light"><i class="fas fa-user-plus"></i> Add Customer</a>
+        <a href="{{ url_for('vehicle_add') }}" class="btn btn-light"><i class="fas fa-car"></i> Add Vehicle</a>
+        <a href="{{ url_for('invoice_add') }}" class="btn btn-light"><i class="fas fa-file-invoice-dollar"></i> Create Invoice</a>
+        <a href="{{ url_for('resalecar_add') }}" class="btn btn-light"><i class="fas fa-tags"></i> Add Resale Car</a>
+    </div>
+</section>
+
+<!-- Dashboard Stats -->
+<section class="dashboard-stats">
+    
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-users"></i></div>
+        <div class="stat-details">
+            <h3>Total Customers</h3>
+            <p>{{ counts.customers if counts else 0 }}</p>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-car-side"></i></div>
+        <div class="stat-details">
+            <h3>Registered Vehicles</h3>
+            <p>{{ counts.vehicles if counts else 0 }}</p>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-file-invoice"></i></div>
+        <div class="stat-details">
+            <h3>Total Invoices</h3>
+            <p>{{ counts.invoices if counts else 0 }}</p>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-car-alt"></i></div>
+        <div class="stat-details">
+            <h3>Resale Cars Total</h3>
+            <p>{{ counts.resale_total if counts else 0 }}</p>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon" style="color: var(--success);"><i class="fas fa-check-circle"></i></div>
+        <div class="stat-details">
+            <h3>Sold Cars</h3>
+            <p>{{ counts.resale_sold if counts else 0 }}</p>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon" style="color: var(--warning);"><i class="fas fa-clock"></i></div>
+        <div class="stat-details">
+            <h3>Available Cars</h3>
+            <p>{{ counts.resale_available if counts else 0 }}</p>
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}
